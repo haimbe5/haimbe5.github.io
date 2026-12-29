@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{max-width:680px;margin:40px auto;padding:0 16px;font:17px/1.6 system-ui,sans-serif;color:#222}h1{line-height:1.2}#code{display:block;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:6px;font:15px/1.4 ui-monospace,monospace}button{font:inherit;padding:8px 16px;margin-top:8px}</style><title>Geldmotiv Upload – TikTok-Anmeldung</title></head><body>
+<h1>Geldmotiv Upload – TikTok-Anmeldung</h1>
+<p>Geldmotiv Upload ist ein privates Hilfsprogramm des Kanals Geldmotiv. Es legt die eigenen fertigen Videos als Entwurf in der TikTok-Inbox des Betreibers ab; veröffentlicht wird nur von Hand in der TikTok-App.</p>
+<div id="ok" hidden>
+<p><strong>Anmeldung erfolgreich.</strong> Diesen Code kopieren und im GitHub-Workflow „TikTok-Inbox“ bei <em>code</em> einfügen (Aktion <em>zugang</em>). Er gilt nur wenige Minuten und nur einmal.</p>
+<code id="code"></code><button id="kopie">Kopieren</button>
+</div>
+<p id="fehler" hidden></p>
+<p><a href="datenschutz.html">Datenschutz</a></p>
+<script>
+const p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error");
+if(c){document.getElementById("ok").hidden=false;document.getElementById("code").textContent=c;
+document.getElementById("kopie").onclick=()=>navigator.clipboard.writeText(c).then(()=>{document.getElementById("kopie").textContent="Kopiert"});}
+else if(e){const f=document.getElementById("fehler");f.hidden=false;f.textContent="TikTok meldet: "+e+" "+(p.get("error_description")||"");}
+</script>
+</body></html>
