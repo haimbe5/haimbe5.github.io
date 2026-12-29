@@ -5,12 +5,19 @@
 <p><strong>Anmeldung erfolgreich.</strong> Diesen Code kopieren und im GitHub-Workflow „TikTok-Inbox“ bei <em>code</em> einfügen (Aktion <em>zugang</em>). Er gilt nur wenige Minuten und nur einmal.</p>
 <code id="code"></code><button id="kopie">Kopieren</button>
 </div>
+<div id="start" hidden>
+<p><strong>Anmeldung starten:</strong> Client key der <em>Sandbox</em> einfügen (Developer Portal → App → oben „Sandbox“ → Credentials) und auf „Mit TikTok anmelden“ klicken.</p>
+<input id="key" placeholder="Client key" style="font:inherit;width:100%;padding:8px;box-sizing:border-box"><button id="los">Mit TikTok anmelden</button>
+</div>
 <p id="fehler" hidden></p>
 <p><a href="datenschutz.html">Datenschutz</a></p>
 <script>
 const p=new URLSearchParams(location.search),c=p.get("code"),e=p.get("error");
 if(c){document.getElementById("ok").hidden=false;document.getElementById("code").textContent=c;
 document.getElementById("kopie").onclick=()=>navigator.clipboard.writeText(c).then(()=>{document.getElementById("kopie").textContent="Kopiert"});}
-else if(e){const f=document.getElementById("fehler");f.hidden=false;f.textContent="TikTok meldet: "+e+" "+(p.get("error_description")||"");}
+else{document.getElementById("start").hidden=false;
+document.getElementById("los").onclick=()=>{const k=document.getElementById("key").value.trim();if(!k)return;
+location.href="https://www.tiktok.com/v2/auth/authorize/?"+new URLSearchParams({client_key:k,scope:"user.info.basic,video.upload",response_type:"code",redirect_uri:"https://haimbe5.github.io/tiktok.html",state:"geldmotiv"});};}
+if(!c&&e){const f=document.getElementById("fehler");f.hidden=false;f.textContent="TikTok meldet: "+e+" "+(p.get("error_description")||"");}
 </script>
 </body></html>
